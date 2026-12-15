@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8790
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.residentialcare8790.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8790")
+  (:iri-base "https://itonami.cloud/ns/residential-care-8790#")
+
+  (class :residential-care-8790/ResidentIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-8790/DomainGovernedArtifact])
+    (:primary-key :residential-care-8790/entityId)
+    (:required [:residential-care-8790/entityId :residential-care-8790/residentName :residential-care-8790/admissionDate :residential-care-8790/careLevel :residential-care-8790/hasMedicalConditions :residential-care-8790/bedNumber])
+    (:invariant "A resident intake record must have a care level assigned before any care plan can be created.")
+    (:meaning "Governs the lifecycle of resident intake from admission through care-plan assignment"))
+
+  (class :residential-care-8790/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-8790/DomainGovernedArtifact])
+    (:primary-key :residential-care-8790/entityId)
+    (:required [:residential-care-8790/entityId :residential-care-8790/jurisdictionCode :residential-care-8790/assessmentDate :residential-care-8790/complianceScore :residential-care-8790/isCompliant :residential-care-8790/findingsCount])
+    (:invariant "Every incident with severityLevel of serious or critical must have a corresponding MandatoryReportObligation within the deadline.")
+    (:meaning "Screens incidents and events against mandatory reporting obligations per jurisdiction"))
+
+  (class :residential-care-8790/CarePlan
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-8790/DomainGovernedArtifact])
+    (:primary-key :residential-care-8790/entityId)
+    (:required [:residential-care-8790/entityId :residential-care-8790/planTitle :residential-care-8790/effectiveDate :residential-care-8790/reviewIntervalDays :residential-care-8790/isFinalized :residential-care-8790/dailyCareHours])
+    (:invariant "A care plan cannot be finalized unless all linked background checks are cleared and the resident's regulatory assessment is current.")
+    (:meaning "Enforces preconditions before a care plan can be finalized"))
+
+  (class :residential-care-8790/IncidentReport
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-8790/DomainGovernedArtifact])
+    (:primary-key :residential-care-8790/entityId)
+    (:required [:residential-care-8790/entityId :residential-care-8790/incidentTitle :residential-care-8790/occurredAt :residential-care-8790/severityLevel :residential-care-8790/requiresMandatoryReport :residential-care-8790/responseTimeMinutes])
+    (:invariant "A facility with a complianceScore below 0.7 must have an active remediation plan before accepting new resident intakes.")
+    (:meaning "Monitors facility compliance across all regulatory assessments and flags non-compliance"))
+
+  (class :residential-care-8790/BackgroundCheckScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-8790/DomainGovernedArtifact])
+    (:primary-key :residential-care-8790/entityId)
+    (:required [:residential-care-8790/entityId :residential-care-8790/screeningType :residential-care-8790/initiatedAt :residential-care-8790/completedAt :residential-care-8790/isCleared :residential-care-8790/expiryDate])
+    (:invariant "An incident report must be acknowledged within 15 minutes of occurredAt and escalated if unresolved within 60 minutes.")
+    (:meaning "Coordinates incident response actions, mandatory reporting, and escalation workflows"))
+
+  (class :residential-care-8790/MandatoryReportObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-8790/DomainGovernedArtifact])
+    (:primary-key :residential-care-8790/entityId)
+    (:required [:residential-care-8790/entityId :residential-care-8790/obligationType :residential-care-8790/triggeredAt :residential-care-8790/submittedAt :residential-care-8790/isSubmitted :residential-care-8790/deadlineDays])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A screening record tracking whether a mandatory report to a regulatory authority is required and its submission status."))
+
+  (relation :residential-care-8790/residentHasCarePlan
+    (:from :residential-care-8790/ResidentIntake)
+    (:to :residential-care-8790/CarePlan)
+    (:foreign-key :residential-care-8790/entityId))
+
+  (relation :residential-care-8790/incidentTriggersObligation
+    (:from :residential-care-8790/IncidentReport)
+    (:to :residential-care-8790/MandatoryReportObligation)
+    (:foreign-key :residential-care-8790/entityId))
+
+  (relation :residential-care-8790/facilityHasAssessment
+    (:from :residential-care-8790/RegulatoryAssessment)
+    (:to :residential-care-8790/ResidentIntake)
+    (:foreign-key :residential-care-8790/entityId))
+
+  (relation :residential-care-8790/staffHasScreening
+    (:from :residential-care-8790/BackgroundCheckScreening)
+    (:to :residential-care-8790/CarePlan)
+    (:foreign-key :residential-care-8790/entityId))
+
+  (relation :residential-care-8790/assessmentCoversIncident
+    (:from :residential-care-8790/RegulatoryAssessment)
+    (:to :residential-care-8790/IncidentReport)
+    (:foreign-key :residential-care-8790/entityId))
+
+  (action :residential-care-8790/admit-resident
+    (:target :residential-care-8790/ResidentIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new resident intake record, assigns a bed, and sets the initial care level based on assessment criteria."))
+
+  (action :residential-care-8790/finalize-care-plan
+    (:target :residential-care-8790/CarePlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a care plan as finalized after review, locking the plan from further edits and activating the care schedule."))
+
+  (action :residential-care-8790/submit-mandatory-report
+    (:target :residential-care-8790/MandatoryReportObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the submission of a mandatory report to the regulatory authority and updates the obligation status."))
+
+  (action :residential-care-8790/clear-background-check
+    (:target :residential-care-8790/BackgroundCheckScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a background check as completed and cleared, enabling the individual to begin care duties."))
+
+  (action :residential-care-8790/escalate-incident
+    (:target :residential-care-8790/IncidentReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates an incident report to a higher severity level and triggers mandatory report obligation screening."))
+
+)
