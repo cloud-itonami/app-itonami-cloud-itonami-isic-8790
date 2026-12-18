@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IncidentReport } from './IncidentReport.js';
+import type { Isic8790SchemeEntry } from './Isic8790SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MandatoryReportObligation {
+export namespace Isic8790Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deadlineDays'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSubmitted'
-    | 'obligationType'
-    | 'submittedAt'
-    | 'triggeredAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly incident: $SingleLinkAccessor<IncidentReport>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8790SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace MandatoryReportObligation {
     /**
      *   property status: active
      *
-     *   display name: 'DeadlineDays'
-     */
-    readonly deadlineDays: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace MandatoryReportObligation {
     /**
      *   property status: active
      *
-     *   display name: 'IsSubmitted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSubmitted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObligationType'
+     *   display name: 'ReceiptId'
      */
-    readonly obligationType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggeredAt'
+     *   display name: 'RootCid'
      */
-    readonly triggeredAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace MandatoryReportObligation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MandatoryReportObligation, MandatoryReportObligation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8790Receipt, Isic8790Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MandatoryReportObligation.Props = keyof MandatoryReportObligation.Props,
-  > = $Osdk.Instance<MandatoryReportObligation, OPTIONS, K>;
+    K extends keyof Isic8790Receipt.Props = keyof Isic8790Receipt.Props,
+  > = $Osdk.Instance<Isic8790Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MandatoryReportObligation.Props = keyof MandatoryReportObligation.Props,
+    K extends keyof Isic8790Receipt.Props = keyof Isic8790Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MandatoryReportObligation extends $ObjectTypeDefinition {
+export interface Isic8790Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MandatoryReportObligation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8790Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MandatoryReportObligation.ObjectSet;
-    props: MandatoryReportObligation.Props;
-    linksType: MandatoryReportObligation.Links;
-    strictProps: MandatoryReportObligation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MandatoryReportObligation';
-    description: 'A screening record tracking whether a mandatory report to a regulatory authority is required and its submission status.';
-    displayName: 'Mandatory Report Obligation';
+    objectSet: Isic8790Receipt.ObjectSet;
+    props: Isic8790Receipt.Props;
+    linksType: Isic8790Receipt.Links;
+    strictProps: Isic8790Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8790Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8790.';
+    displayName: 'ISIC-8790 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface MandatoryReportObligation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      incident: $ObjectMetadata.Link<IncidentReport, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8790SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface MandatoryReportObligation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeadlineDays'
-       */
-      deadlineDays: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface MandatoryReportObligation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSubmitted'
+       *   display name: 'OntologyVerificationState'
        */
-      isSubmitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObligationType'
+       *   display name: 'ReceiptId'
        */
-      obligationType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggeredAt'
+       *   display name: 'RootCid'
        */
-      triggeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface MandatoryReportObligation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MandatoryReportObligation';
+    rid: 'ri.Isic8790Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MandatoryReportObligation = {
+export const Isic8790Receipt = {
   type: 'object',
-  apiName: 'MandatoryReportObligation',
+  apiName: 'Isic8790Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MandatoryReportObligation',
+    rid: 'ri.Isic8790Receipt',
   },
-} satisfies MandatoryReportObligation & { internalDoNotUseMetadata: { rid: string } } as MandatoryReportObligation;
+} satisfies Isic8790Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8790Receipt;

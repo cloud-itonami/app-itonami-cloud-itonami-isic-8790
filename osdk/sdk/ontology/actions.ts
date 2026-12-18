@@ -1,5 +1,3 @@
-export { admitResident } from './actions/admitResident.js';
-export { clearBackgroundCheck } from './actions/clearBackgroundCheck.js';
-export { escalateIncident } from './actions/escalateIncident.js';
-export { finalizeCarePlan } from './actions/finalizeCarePlan.js';
-export { submitMandatoryReport } from './actions/submitMandatoryReport.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
